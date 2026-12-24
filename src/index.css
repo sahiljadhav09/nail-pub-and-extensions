@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cobalt: #101B94;
+  --color-cobalt-light: #1421A8;
+  --color-cobalt-dark: #0B126E;
+  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-sunburst {
+  animation: spin-slow 48s linear infinite;
+}
+
+.animate-sunburst-paused {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-gentle 7s ease-in-out 1.5s infinite;
+}
